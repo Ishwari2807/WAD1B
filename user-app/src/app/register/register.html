@@ -1,0 +1,19 @@
+<div class="container mt-5">
+  <h2>Register User</h2>
+
+  <input type="text" class="form-control mb-3"
+    placeholder="Enter Name"
+    [(ngModel)]="user.name">
+
+  <input type="email" class="form-control mb-3"
+    placeholder="Enter Email"
+    [(ngModel)]="user.email">
+
+  <input type="password" class="form-control mb-3"
+    placeholder="Enter Password"
+    [(ngModel)]="user.password">
+
+  <button class="btn btn-primary" (click)="registerUser()">
+    Register
+  </button>
+</div>

@@ -1,0 +1,15 @@
+<div class="container mt-5">
+  <h2>Login User</h2>
+
+  <input type="email" class="form-control mb-3"
+    placeholder="Enter Email"
+    [(ngModel)]="email">
+
+  <input type="password" class="form-control mb-3"
+    placeholder="Enter Password"
+    [(ngModel)]="password">
+
+  <button class="btn btn-success" (click)="loginUser()">
+    Login
+  </button>
+</div>
