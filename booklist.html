@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submitted Books</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+<!-- Sidebar -->
+<div class="col-md-2 sidebar p-3">
+<h3 class="text-white text-center mb-4">📚 Library</h3>
+
+<ul class="nav flex-column">
+<li class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></li>
+<li class="nav-item"><a href="addbook.html" class="nav-link">Books</a></li>
+<li class="nav-item"><a href="addbook.html" class="nav-link">Students</a></li>
+<li class="nav-item"><a href="booklist.html" class="nav-link active">Issued Books</a></li>
+<li class="nav-item"><a href="booklist.html" class="nav-link">Reports</a></li>
+</ul>
+</div>
+
+<!-- Main Content -->
+<div class="col-md-10 p-4">
+
+<h2 class="text-center mb-4">Submitted Books</h2>
+
+<table class="table table-bordered table-striped bg-white">
+<thead class="table-dark">
+<tr>
+<th>Book Name</th>
+<th>Author</th>
+<th>Price</th>
+<th>Category</th>
+<th>Publisher</th>
+<th>Status</th>
+<th>Qty</th>
+<th>Edition</th>
+<th>Language</th>
+</tr>
+</thead>
+
+<tbody id="data"></tbody>
+</table>
+
+</div>
+</div>
+</div>
+
+<script>
+let books = JSON.parse(localStorage.getItem("books")) || [];
+let output = "";
+
+for(let i = 0; i < books.length; i++){
+output += `
+<tr>
+<td>${books[i].bookname}</td>
+<td>${books[i].author}</td>
+<td>${books[i].price}</td>
+<td>${books[i].category}</td>
+<td>${books[i].publisher}</td>
+<td>${books[i].status}</td>
+<td>${books[i].qty}</td>
+<td>${books[i].edition}</td>
+<td>${books[i].language}</td>
+</tr>
+`;
+}
+
+document.getElementById("data").innerHTML = output;
+</script>
+
+</body>
+</html>

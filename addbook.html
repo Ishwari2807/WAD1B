@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add New Book</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container-fluid">
+<div class="row">
+
+<div class="col-md-2 sidebar p-3">
+<h3 class="text-white text-center mb-4">📚 Library</h3>
+
+<ul class="nav flex-column">
+<li class="nav-item"><a href="index.html" class="nav-link">Dashboard</a></li>
+<li class="nav-item"><a href="addbook.html" class="nav-link active">Books</a></li>
+<li class="nav-item"><a href="addbook.html" class="nav-link">Students</a></li>
+<li class="nav-item"><a href="booklist.html" class="nav-link">Issued Books</a></li>
+<li class="nav-item"><a href="booklist.html" class="nav-link">Reports</a></li>
+</ul>
+</div>
+
+<div class="col-md-10 p-4">
+
+<h2 class="text-center mb-4">Add New Book</h2>
+
+<div class="card p-4 shadow">
+
+<div class="mb-3">
+<label>Book Name</label>
+<input type="text" id="bookname" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Author</label>
+<input type="text" id="author" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Price</label>
+<input type="number" id="price" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Category</label>
+<input type="text" id="category" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Publisher</label>
+<input type="text" id="publisher" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Status</label>
+<select id="status" class="form-control">
+<option>Available</option>
+<option>Issued</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>Quantity</label>
+<input type="number" id="qty" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Edition</label>
+<input type="text" id="edition" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Language</label>
+<input type="text" id="language" class="form-control">
+</div>
+
+<button class="btn btn-primary" onclick="addBook()">Add Book</button>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+function addBook(){
+
+let books = JSON.parse(localStorage.getItem("books")) || [];
+
+let book = {
+bookname: document.getElementById("bookname").value,
+author: document.getElementById("author").value,
+price: document.getElementById("price").value,
+category: document.getElementById("category").value,
+publisher: document.getElementById("publisher").value,
+status: document.getElementById("status").value,
+qty: document.getElementById("qty").value,
+edition: document.getElementById("edition").value,
+language: document.getElementById("language").value
+};
+
+books.push(book);
+localStorage.setItem("books", JSON.stringify(books));
+
+let xhr = new XMLHttpRequest();
+xhr.open("POST","https://jsonplaceholder.typicode.com/posts",true);
+xhr.setRequestHeader("Content-Type","application/json");
+
+xhr.onload = function(){
+alert("Book Added Successfully!");
+window.location.href="booklist.html";
+};
+
+xhr.send(JSON.stringify(book));
+}
+</script>
+
+</body>
+</html>
